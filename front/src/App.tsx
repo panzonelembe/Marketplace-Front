@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { AppLink } from './components/AppLink';
-import { AuroraBackground } from './components/AuroraBackground';
+import { EarthBackground } from './components/EarthBackground';
 import { buttonStyles } from './components/Button';
 import { EmptyState } from './components/EmptyState';
 import { Layout } from './components/Layout';
@@ -227,7 +227,7 @@ export function App() {
       <AnimatePresence>{!booted && <LoadingScreen key="loading" />}</AnimatePresence>
       <StarField />
       {route.name === 'catalog' && <ScrollBackdrop />}
-      <AuroraBackground />
+      <EarthBackground />
       <Layout currentPath={pathname} account={ACCOUNT}>
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}>
           {renderPage()}
