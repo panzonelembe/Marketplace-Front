@@ -437,9 +437,8 @@
   mix-blend-mode: multiply;
 }
 
-.earth {
-  background: radial-gradient(circle at 32% 30%, #7adbf5 0%, #29b6e0 22%, #14325c 58%, #060f20 88%);
-  box-shadow: inset -30px -20px 60px rgb(0 0 0 / 0.55), 0 0 90px var(--cyan-glow);
+.earth-image {
+  box-shadow: 0 0 90px var(--cyan-glow);
 }
 
 .atmosphere {
@@ -449,7 +448,7 @@
 .orbit {
   position: absolute;
   border-radius: 9999px;
-  border: 1px solid color-mix(in srgb, var(--cyan-ink) 40%, transparent);
+  border: 1.5px dashed color-mix(in srgb, var(--cyan-ink) 55%, transparent);
 }
 
 .orbit-a {
@@ -476,25 +475,24 @@
 
 .orbit-sat {
   position: absolute;
-  top: -5px;
+  top: -18px;
   left: 50%;
-  width: 10px;
-  height: 10px;
-  margin-left: -5px;
-  border-radius: 9999px;
-  background: var(--cyan-ink);
-  box-shadow: 0 0 14px var(--cyan-glow);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  filter: drop-shadow(0 0 8px var(--cyan-glow));
+  animation: orbit-spin 16s linear infinite reverse;
 }
 
-.city-dot {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 9999px;
-  background: var(--cyan-ink);
-  box-shadow: 0 0 12px var(--cyan-glow);
-  animation: province-pulse 2.8s ease-in-out infinite;
+.orbit-sat-far {
+  top: auto;
+  bottom: -14px;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  animation: orbit-spin 24s linear infinite;
 }
 
 .province-covered {
