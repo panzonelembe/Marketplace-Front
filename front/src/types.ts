@@ -1,217 +1,202 @@
-export type Role = 'owner' | 'member' | 'staff';
-export type AccountType = 'company' | 'organization' | 'person';
-export type PurchaseStatus = 'pending_confirmation' | 'active' | 'failed' | 'refused' | 'cancelled';
-export type RefusalCode = 'OUT_OF_COVERAGE' | 'UNPUBLISHED' | 'PRICE_CHANGED' | 'OUT_OF_STOCK' | 'INVALID_PAYLOAD';
+import type { FormEvent } from 'react';
+
+export type Theme = 'dark' | 'light';
+
+export type SectorId =
+  | 'agricultura'
+  | 'ambiente'
+  | 'cidades'
+  | 'energia'
+  | 'pescas'
+  | 'conectividade'
+  | 'educacao'
+  | 'seguranca';
+
+export type ProductType = 'Dados' | 'Software' | 'Conectividade' | 'Sensor';
+
+export type PlatformHealth = 'ok' | 'degraded' | 'offline';
+
+export type PurchaseStatus = 'pending_confirmation' | 'active' | 'refused' | 'failed' | 'cancelled' | 'revoked';
+
+export type RatingDistribution = [number, number, number, number, number];
 
 export interface Province {
   id: number;
   name: string;
+  code: string;
+  row: number;
+  column: number;
 }
 
-export interface CategoryOption {
-  name: string;
+export interface Platform {
   slug: string;
-}
-
-export interface PlatformRef {
   name: string;
-  slug: string;
+  health: PlatformHealth;
 }
 
-export interface AuthAccount {
-  id: number;
+export interface Partner {
   name: string;
-  type: AccountType;
-  province_id: number | null;
+  status: 'live' | 'soon';
 }
 
-export interface AuthUser {
-  id: number;
-  name: string;
-  role: Role;
-  account: AuthAccount | null;
+export interface HeroStat {
+  id: string;
+  label: string;
+  value: number;
+  decimals?: number;
+  suffix?: string;
 }
 
-export interface Flash {
-  message: string | null;
-  error: string | null;
+export interface AccountSummary {
+  holderName: string;
+  provinceId: number;
+  provinceName: string;
+  municipality: string;
 }
 
-export type SharedProps = {
-  auth: AuthUser | null;
-  flash: Flash;
-};
-
-export interface Paginated<T> {
-  data: T[];
-  current_page: number;
-  last_page: number;
-  total: number;
-  prev_page_url: string | null;
-  next_page_url: string | null;
-}
-
-export interface ProductItem {
+export interface Product {
   id: number;
   slug: string;
   name: string;
   summary: string;
-  sector: string;
-  type: string;
-  price: number;
-  currency: string;
-  stale: boolean;
-  cover_path: string | null;
-  rating_avg: number | null;
-  rating_count: number;
-  platform: PlatformRef;
+  sector: SectorId;
+  type: ProductType;
+  platformSlug: string;
+  platformName: string;
+  priceCents: number;
+  featured: boolean;
+  isNew: boolean;
+  ratingAverage: number | null;
+  ratingCount: number;
+  provinceIds: number[];
 }
 
-export interface ProductCoverage {
-  province_id: number;
-  province_name: string;
-}
-
-export interface ProductDetail extends ProductItem {
-  description: string;
-  coverages: ProductCoverage[];
-}
-
-export interface Suggestion extends ProductItem {
-  reason: string;
-}
-
-export interface Rating {
+export interface Review {
   id: number;
+  author: string;
   score: number;
-  comment: string | null;
-  created_at: string;
-  account?: { name: string } | null;
+  comment: string;
+  date: string;
+  isExample: boolean;
 }
 
-export type CatalogFilters = {
-  q?: string;
-  sector?: string;
-  tipo?: string;
-  avaliacao?: string;
-  provincia?: string;
-};
-
-export interface CatalogIndexProps {
-  products: Paginated<ProductItem>;
-  sectors: CategoryOption[];
-  types: CategoryOption[];
-  provinces: Province[];
-  filters: CatalogFilters;
-  hasPurchases: boolean;
-}
-
-export interface CatalogShowProps {
-  product: ProductDetail;
-  covered: boolean | null;
-  suggestions: Suggestion[];
-  ratings: Rating[];
-}
-
-export interface CheckoutShowProps {
-  product: ProductDetail;
-  covered: boolean;
-}
-
-export interface PurchaseGrant {
-  reference: string;
-}
-
-export interface PurchaseEvent {
-  id: number;
+export interface SpecRow {
   label: string;
-  created_at: string;
+  value: string;
+}
+
+export interface ProductDetail extends Product {
+  description: string;
+  includes: string[];
+  specs: SpecRow[];
+  ratingDistribution: RatingDistribution;
+  reviews: Review[];
+}
+
+export interface BuyOrder {
+  productId: number;
+  quantity: number;
 }
 
 export interface Purchase {
   id: number;
+  productId: number;
+  productName: string;
+  platformName: string;
   status: PurchaseStatus;
   quantity: number;
-  total: number;
-  currency: string;
-  failure_reason: string | null;
-  created_at: string;
-  product_id: number;
-  product: Pick<ProductItem, 'id' | 'slug' | 'name' | 'cover_path'>;
-  platform: PlatformRef;
-  grant: PurchaseGrant | null;
-  events: PurchaseEvent[];
+  totalCents: number;
+  createdAt: string;
+  note: string | null;
+  activationCode: string | null;
+  accessUrl: string | null;
+  activatedAt: string | null;
 }
 
-export interface PurchasesIndexProps {
-  purchases: Paginated<Purchase>;
-}
-
-export interface PurchaseShowProps {
-  purchase: Purchase;
-  product: ProductItem;
-}
-
-export interface PurchaseAccessProps {
-  purchase: Purchase;
-}
-
-export interface AccountUser {
-  id: number;
-  name: string;
-  email: string;
-  role: Role;
-}
-
-export interface AccountDetail {
-  id: number;
-  name: string;
-  type: AccountType;
-  province_id: number | null;
-  province: Province | null;
-  users: AccountUser[];
-}
-
-export interface AccountEditProps {
-  account: AccountDetail;
-  provinces: Province[];
-}
-
-export interface StaffTotals {
-  sales_month: number;
-  revenue_month: number;
-  pending: number;
-  failed: number;
-  clients: number;
+export interface KpiMetric {
+  id: string;
+  label: string;
+  value: number;
+  format: 'number' | 'currency';
+  series: number[];
 }
 
 export interface ManagedProduct {
   id: number;
   name: string;
-  slug: string;
-  sector: string;
-  price: number;
-  currency: string;
-  sales_month: number;
+  sector: SectorId;
+  priceCents: number;
+  salesMonth: number;
   featured: boolean;
   withdrawn: boolean;
 }
 
-export interface ManageDashboardProps {
-  totals: StaffTotals;
-  products: Paginated<ManagedProduct>;
+export interface SectorSales {
+  sector: SectorId;
+  value: number;
 }
 
-export interface RegisterPageProps {
+export interface LoginErrors {
+  email?: string;
+  password?: string;
+}
+
+export interface CatalogIndexProps {
+  products: Product[];
+  popular: Product[];
+  sectors: SectorId[];
+  types: ProductType[];
   provinces: Province[];
+  partners: Partner[];
+  stats: HeroStat[];
+  searchPlaceholders: string[];
+  account: AccountSummary | null;
+  onOpenProduct: (slug: string) => void;
 }
 
-export interface RegisterForm {
-  account_type: AccountType;
-  account_name: string;
-  name: string;
-  email: string;
-  province_id: string;
-  password: string;
-  password_confirmation: string;
+export interface CatalogShowProps {
+  product: ProductDetail;
+  provinces: Province[];
+  account: AccountSummary | null;
+  sectorPeers: Product[];
+  boughtTogether: Product[];
+  onBuy: (order: BuyOrder) => void;
+  onNotifyWhenCovered: (productId: number) => void;
+}
+
+export interface PurchasesIndexProps {
+  purchases: Purchase[];
+  onCancel: (purchaseId: number) => void;
+}
+
+export interface PurchaseAccessProps {
+  purchase: Purchase;
+  accountName: string;
+}
+
+export interface ManageDashboardProps {
+  kpis: KpiMetric[];
+  platforms: Platform[];
+  products: ManagedProduct[];
+  salesBySector: SectorSales[];
+  onToggleFeatured: (productId: number, featured: boolean) => void;
+  onWithdraw: (productId: number) => void;
+  onRestore: (productId: number) => void;
+}
+
+export interface LoginProps {
+  action: string;
+  tagline: string;
+  registerHref: string;
+  recoverHref: string;
+  errors?: LoginErrors;
+  processing?: boolean;
+  onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
+}
+
+export interface RegisterProps {
+  action: string;
+  provinces: Province[];
+  municipalities: Record<number, string[]>;
+  onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
 }

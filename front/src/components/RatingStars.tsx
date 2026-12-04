@@ -1,29 +1,34 @@
-import { formatRatingAverage } from '../lib/format';
+import { Star } from 'lucide-react';
+import { formatRating } from '../lib/format';
+import { cx } from '../lib/classNames';
+
+const STAR_SLOTS = [1, 2, 3, 4, 5];
 
 interface RatingStarsProps {
   average: number | null;
   count: number;
 }
 
-const MAX_STARS = 5;
-
 export function RatingStars({ average, count }: RatingStarsProps) {
   if (average === null || count === 0) {
-    return null;
+    return <span className="text-sm text-muted">Sem avaliações</span>;
   }
 
-  const filledStars = Math.min(MAX_STARS, Math.max(0, Math.round(average)));
-  const stars = '★'.repeat(filledStars) + '☆'.repeat(MAX_STARS - filledStars);
-  const reviewsLabel = count === 1 ? 'avaliação' : 'avaliações';
+  const filled = Math.round(average);
 
   return (
-    <p className="rating">
-      <span className="rating__stars" aria-hidden="true">
-        {stars}
+    <span className="inline-flex items-center gap-2 text-sm text-muted">
+      <span role="img" aria-label={`${formatRating(average)} de 5 estrelas`} className="inline-flex">
+        {STAR_SLOTS.map((slot) => (
+          <Star
+            key={slot}
+            aria-hidden="true"
+            className={cx('size-4', slot <= filled ? 'fill-star text-star' : 'text-border')}
+          />
+        ))}
       </span>
-      <span>
-        {formatRatingAverage(average)} de 5 ({count} {reviewsLabel})
-      </span>
-    </p>
+      <span className="font-mono text-text">{formatRating(average)}</span>
+      <span>({count})</span>
+    </span>
   );
 }
