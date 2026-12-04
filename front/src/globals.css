@@ -135,7 +135,6 @@
 
   body {
     margin: 0;
-    background-color: var(--canvas);
     color: var(--text);
     font-family: var(--font-sans);
     line-height: 1.6;
@@ -510,6 +509,33 @@
 
 .province-account {
   box-shadow: 0 0 0 2px var(--star);
+}
+
+.giant-word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 13vw, 14rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--cyan-ink) 60%, transparent);
+}
+
+.backdrop-veil {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--canvas) 45%, transparent) 0%,
+    transparent 35%,
+    color-mix(in srgb, var(--canvas) 70%, transparent) 100%
+  );
+}
+
+.depth-image {
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
 }
 
 .skip-link {

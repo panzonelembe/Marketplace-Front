@@ -6,6 +6,7 @@ import { buttonStyles } from './components/Button';
 import { EmptyState } from './components/EmptyState';
 import { Layout } from './components/Layout';
 import { LoadingScreen } from './components/LoadingScreen';
+import { ScrollBackdrop } from './components/ScrollBackdrop';
 import { StarField } from './components/StarField';
 import { useToast } from './components/ToastProvider';
 import {
@@ -225,6 +226,7 @@ export function App() {
     <>
       <AnimatePresence>{!booted && <LoadingScreen key="loading" />}</AnimatePresence>
       <StarField />
+      {route.name === 'catalog' && <ScrollBackdrop />}
       <AuroraBackground />
       <Layout currentPath={pathname} account={ACCOUNT}>
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}>
